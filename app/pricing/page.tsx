@@ -54,7 +54,7 @@ const products = [
         originalPrice: "698",
         price: "698",
         note: "适合展示型官网快速上线",
-        features: ["免费版全部功能", "支持 SEO", "不限流量", "第三方代码支持", "资源库 10G 空间", "电脑 + 手机 + 微网站"],
+        features: ["企业与品牌展示", "支持 SEO", "不限流量", "第三方代码支持", "资源库 10G 空间", "电脑 + 手机 + 微网站"],
       },
       {
         name: "网站推广版",
@@ -95,7 +95,7 @@ const products = [
         originalPrice: "1,998",
         price: "1,998",
         note: "适合品牌展示与核心交易",
-        features: ["免费版全部功能", "品牌展示 + 核心交易", "多种支付方式", "物流信息跟踪", "会员/订单一体化管理", "10G 资源空间"],
+        features: ["品牌展示 + 核心交易", "商品和订单管理", "多种支付方式", "物流信息跟踪", "会员/订单一体化管理", "10G 资源空间"],
       },
       {
         name: "商城旗舰版",
@@ -141,18 +141,18 @@ const products = [
     icon: Store,
     summary: "搭建门店小程序，门店会员、预约、收银能力以版本说明为准。",
     startPrice: "¥198/年起",
-    bestFor: "门店收银 / 会员储值 / 连锁管理",
-    promo: "买2年送2年",
-    source: "渠道特惠价可叠加",
+    bestFor: "预约到店 / 扫码点餐 / 多端收银",
+    promo: "买2年送2年（长期有效）",
+    source: "四年期折合 99 元/年",
     plans: [
       {
-        name: "维双云门店通内测版",
+        name: "维双云门店通内测入门版",
         originalPrice: "",
         price: "198",
-        priceLabel: "维双云专属内测版",
-        priceNote: "仅限顾问确认资格的客户开通",
-        note: "适合预算有限、先验证门店经营链路的客户",
-        features: ["基础门店展示", "线上预约", "简单会员信息记录", "开单收银", "员工业绩统计", "不支持在线支付和多门店升级"],
+        priceLabel: "维双云专属入门版",
+        priceNote: "通用版与餐饮版分开说明",
+        note: "适合先验证基础门店经营链路的单店或小团队",
+        features: ["通用版：展示、表单、多端预约、会员信息、开单收银和员工业绩", "餐饮版：一桌一码、扫码点餐、多端收银、小票或杯贴打印和会员档案", "多门店、外卖配送、复杂后厨、进销存和深度对接需按其他版本确认"],
       },
       {
         name: "门店基础版",
@@ -234,7 +234,7 @@ const products = [
         originalPrice: "698",
         price: "698",
         note: "适合基础展示和信息收集",
-        features: ["免费版全部功能", "微信/百度端", "访客不限", "服务预约", "万能表单", "资源空间 1G"],
+        features: ["企业与服务展示", "微信/百度端", "访客不限", "服务预约", "万能表单", "资源空间 1G"],
       },
       {
         name: "小程序推广版",
@@ -407,14 +407,14 @@ export default function PricingPage() {
                                       参考原价 <span className="line-through">¥{plan.originalPrice}/年</span>
                                     </span>
                                   ) : (
-                                    <span className="text-muted-foreground">仅限专属资格客户开通</span>
+                                    <span className="text-muted-foreground">{"priceNote" in plan && plan.priceNote ? plan.priceNote : "维双云专属入门版"}</span>
                                   )}
                                 </div>
                                 <p className="mt-2.5 rounded-md bg-blue-50 px-3 py-1.5 text-xs font-medium leading-5 text-primary">
                                   {getPromoAnnualizedPrice(product.promo, plan.price)
                                     ? `${product.promo} · 折算约 ¥${getPromoAnnualizedPrice(product.promo, plan.price)}/年`
                                     : product.id === "store" && !plan.originalPrice
-                                      ? "维双云专属内测版 · 资格和开通条件以顾问确认"
+                                      ? "买二送二长期有效 · 四年期折合 ¥99/年"
                                       : `${product.promo} · ${product.source}`}
                                 </p>
                             </div>
@@ -427,11 +427,11 @@ export default function PricingPage() {
                                 </li>
                               ))}
                             </ul>
-                            {product.id === "store" && plan.name === "门店入门版" ? (
+                            {product.id === "store" && !plan.originalPrice ? (
                               <ContactQrButton
                                 variant="outline"
                                 qrSrc="/qr-198.png"
-                                description="198元小程序为内测入门版本，无法直接购买，请添加客服咨询开通"
+                                description="198元/年为维双云专属门店通内测入门版，通用版与餐饮版功能不同，可咨询确认使用边界"
                                 className={cn(buttonVariants({ variant: "outline" }), "mt-auto w-full")}
                               >
                                 立即试用

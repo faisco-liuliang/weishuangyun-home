@@ -1,104 +1,64 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
-import { buttonVariants } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
-import { cn } from "@/lib/utils"
-import { defaultRegisterUrl } from "@/lib/product-links"
-import { ArrowRight, Quote } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "成功案例 - 维双云客户实践与场景参考",
+  title: "行业场景示例 - 维双云小程序使用场景",
   description:
-    "查看维双云公开展示的客户实践与场景参考，具体项目范围、周期和效果以案例资料及双方约定为准。",
-  keywords: ["维双云案例", "建站案例", "私域商城案例", "企业官网案例", "客户案例"],
+    "查看维双云在美业、家政、健身瑜伽、餐饮和零售等行业的经营场景示例。页面展示的是功能匹配和选型参考，不代表特定客户经营结果。",
+  keywords: ["维双云场景示例", "门店小程序", "预约小程序", "餐饮小程序", "轻商城"],
   alternates: { canonical: "https://wsy.fkw.com/cases" },
   openGraph: {
     url: "https://wsy.fkw.com/cases",
-    title: "成功案例 - 维双云客户实践与场景参考",
-    description: "餐饮、教育、零售、服务业客户实践与场景参考，具体项目范围和效果以公开案例资料为准。",
+    title: "行业场景示例 - 维双云小程序使用场景",
+    description: "按真实经营问题查看维双云产品和版本如何匹配，不使用未经证明的客户量和增长数据。",
   },
 }
 
-const industries = ["全部", "电商零售", "餐饮连锁", "在线教育", "专业服务", "美业健康", "制造企业"]
-
-const cases = [
+const scenarios = [
   {
-    company: "某连锁餐饮品牌",
-    industry: "餐饮连锁",
-    product: "门店系统",
-    result: "会员数破 10 万，复购率提升 45%",
-    duration: "3 个月",
-    quote: "维双云帮我们把线下 20 家门店的会员体系全部打通，运营效率翻了两倍，以前需要 5 个人管理的工作，现在 2 个人就能搞定。",
-    metrics: [
-      { label: "会员增长", value: "10 万+" },
-      { label: "复购率提升", value: "+45%" },
-      { label: "管理人效", value: "+150%" },
-    ],
-    logo: "餐",
-    logoColor: "bg-orange-100 text-orange-600",
+    industry: "美业门店",
+    title: "从服务展示到预约、到店和员工业绩",
+    product: "门店通通用入门版",
+    href: "/solutions/beauty",
+    steps: ["展示门店、项目、营业时间和联系方式", "收集预约和简单会员信息", "完成线下开单收银和基础员工业绩统计"],
+    boundary: "顾客在线支付、储值积分、复杂会员营销和多门店管理需按其他版本确认。",
   },
   {
-    company: "某 K12 在线教育机构",
-    industry: "在线教育",
-    product: "教育系统",
-    result: "上线首月学员报名突破 2,000 人",
-    duration: "周期以项目资料为准",
-    quote: "从决定做在线课程到正式招生，具体周期取决于资料准备、版本选择和上线流程；实际效果以项目记录为准。",
-    metrics: [
-      { label: "报名学员", value: "2,000+" },
-      { label: "上线周期", value: "以项目安排为准" },
-      { label: "首月回本", value: "100%" },
-    ],
-    logo: "教",
-    logoColor: "bg-violet-100 text-violet-600",
+    industry: "家政服务",
+    title: "把服务类型、地址、时间和联系方式收齐",
+    product: "门店通通用入门版",
+    href: "/solutions/home-services",
+    steps: ["展示服务项目和服务范围", "通过预约或表单收集基础需求", "集中记录客户预约并用于线下开单"],
+    boundary: "自动派单、复杂人员调度、路线规划和深度 CRM 对接需单独评估。",
   },
   {
-    company: "某美妆品牌",
-    industry: "电商零售",
-    product: "私域商城",
-    result: "私域月 GMV 突破 80 万元",
-    duration: "6 个月",
-    quote: "微商城的分销功能可用于老客带新客，实际传播效果取决于商品、活动、客群和运营投入。",
-    metrics: [
-      { label: "月 GMV", value: "80 万+" },
-      { label: "粉丝增长", value: "16 倍" },
-      { label: "分销佣金", value: "节省 30%" },
-    ],
-    logo: "美",
-    logoColor: "bg-rose-100 text-rose-600",
+    industry: "健身瑜伽",
+    title: "先承接体验课、私教咨询和到店服务",
+    product: "门店通通用入门版",
+    href: "/solutions/fitness-yoga",
+    steps: ["展示场馆、课程方向和教练信息", "收集体验课或私教咨询预约", "记录基础会员信息和线下开单业绩"],
+    boundary: "在线购课、自动排课、复杂课表、储值卡和多场馆管理需按正式版本确认。",
   },
   {
-    company: "某律师事务所",
-    industry: "专业服务",
-    product: "企业官网",
-    result: "百度搜索流量增长 320%",
-    duration: "3 个月",
-    quote: "建站 3 个月后，核心关键词排名持续上升，每月新增线索量从个位数增长到 50+ 条，转化质量很高。",
-    metrics: [
-      { label: "搜索流量", value: "+320%" },
-      { label: "月新增线索", value: "50+" },
-      { label: "关键词排名", value: "首页" },
-    ],
-    logo: "律",
-    logoColor: "bg-sky-100 text-sky-600",
+    industry: "餐饮门店",
+    title: "从一桌一码到多端收银和小票打印",
+    product: "门店通餐饮入门版",
+    href: "/solutions/restaurant",
+    steps: ["按桌台生成扫码点餐入口", "使用 PC、安卓、收银台或手机端收银", "打印餐饮小票或杯贴并建立基础会员档案"],
+    boundary: "外卖配送、复杂后厨和连锁总部管理需按其他版本确认。",
   },
   {
-    company: "某连锁美发品牌",
-    industry: "美业健康",
-    product: "轻应用",
-    result: "线上预约率达到 85%，爽约率降低 60%",
-    duration: "1 个月",
-    quote: "之前客户预约全靠人工记录，经常有记错时间的情况。上线预约系统后，顾客自己选时间，自动提醒，爽约率直接降了 60%。",
-    metrics: [
-      { label: "线上预约率", value: "85%" },
-      { label: "爽约率降低", value: "-60%" },
-      { label: "客服工作量", value: "-70%" },
-    ],
-    logo: "发",
-    logoColor: "bg-emerald-100 text-emerald-600",
+    industry: "零售卖货",
+    title: "从商品、订单到会员和营销活动",
+    product: "轻商城小程序",
+    href: "/products/mall",
+    steps: ["展示商品、规格和售卖信息", "承接在线下单和订单处理", "按版本使用会员、优惠券和营销能力"],
+    boundary: "复杂分账、多商户结算、特殊配送、多仓库和独立部署需单独评估。",
   },
 ]
 
@@ -107,96 +67,53 @@ export default function CasesPage() {
     <>
       <Header />
       <main className="pt-16">
-        {/* Hero */}
-        <section className="py-20 px-4 sm:px-6 section-blue-bg border-b border-border">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-primary font-semibold text-sm uppercase tracking-wider mb-3">成功案例</p>
-            <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-4 text-balance">
-              客户实践与场景参考
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-xl mx-auto text-pretty leading-relaxed">
-              从餐饮连锁到在线教育，从电商零售到专业服务，各行业企业都在用维双云实现数字化增长。
+        <section className="border-b border-border bg-blue-50/60 px-4 py-20 sm:px-6">
+          <div className="mx-auto max-w-4xl text-center">
+            <p className="text-sm font-semibold uppercase tracking-wider text-primary">行业场景示例</p>
+            <h1 className="mt-3 text-4xl font-bold leading-tight text-foreground sm:text-5xl">按真实经营问题选产品和版本</h1>
+            <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">
+              以下内容是行业经营场景和功能匹配参考，不代表特定客户的实际经营结果。选型时应同时核对业务流程、版本功能和服务边界。
             </p>
-            <a
-              href="https://www.fkw.com/excellentCase.html?_ta=9611"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(buttonVariants({ size: "lg" }), "mt-8 h-11 px-7")}
-            >
-              查看更多 <ArrowRight className="size-4 ml-2" />
-            </a>
           </div>
         </section>
 
-        {/* Cases Grid */}
-        <section className="py-16 px-4 sm:px-6 bg-background">
-          <div className="max-w-7xl mx-auto">
-            {/* Industry Filter */}
-            <div className="flex flex-wrap gap-2 mb-10">
-              {industries.map((ind) => (
-                <span
-                  key={ind}
-                  className={`text-sm px-4 py-1.5 rounded-full cursor-pointer transition-colors ${
-                    ind === "全部"
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-secondary text-secondary-foreground hover:bg-accent hover:text-accent-foreground"
-                  }`}
-                >
-                  {ind}
-                </span>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {cases.map((c) => (
-                <Card key={c.company} className="border-border card-hover overflow-hidden">
-                  <CardContent className="p-6 flex flex-col gap-5">
-                    {/* Header */}
-                    <div className="flex items-start gap-4">
-                      <div className={`size-14 rounded-xl flex items-center justify-center text-xl font-bold shrink-0 ${c.logoColor}`}>
-                        {c.logo}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <h3 className="font-bold text-foreground">{c.company}</h3>
-                          <Badge variant="secondary" className="text-xs">{c.industry}</Badge>
-                          <Badge className="text-xs bg-accent text-accent-foreground">{c.product}</Badge>
-                        </div>
-                        <p className="text-sm font-semibold text-primary">{c.result}</p>
-                        <p className="text-xs text-muted-foreground mt-0.5">上线周期：{c.duration}</p>
-                      </div>
-                    </div>
-
-                    {/* Metrics */}
-                    <div className="grid grid-cols-3 gap-3">
-                      {c.metrics.map((m) => (
-                        <div key={m.label} className="text-center bg-secondary rounded-lg p-3">
-                          <div className="text-lg font-bold text-primary">{m.value}</div>
-                          <div className="text-xs text-muted-foreground mt-0.5">{m.label}</div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Quote */}
-                    <div className="border-l-2 border-primary/20 pl-4">
-                      <Quote className="size-4 text-muted-foreground/30 mb-1" />
-                      <p className="text-sm text-muted-foreground italic leading-relaxed">{c.quote}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+        <section className="bg-background px-4 py-16 sm:px-6">
+          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
+            {scenarios.map((scenario) => (
+              <Card key={scenario.industry} className="border-border bg-card">
+                <CardContent className="flex h-full flex-col p-6 sm:p-7">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge className="bg-primary text-primary-foreground">{scenario.industry}</Badge>
+                    <Badge variant="secondary">{scenario.product}</Badge>
+                  </div>
+                  <h2 className="mt-5 text-2xl font-bold leading-9 text-foreground">{scenario.title}</h2>
+                  <ul className="mt-5 space-y-3">
+                    {scenario.steps.map((step) => (
+                      <li key={step} className="flex gap-3 text-sm leading-6 text-muted-foreground">
+                        <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-primary" />
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6 rounded-xl border border-orange-200 bg-orange-50 p-4 text-sm leading-6 text-slate-700">
+                    <span className="font-semibold text-orange-800">使用边界：</span>{scenario.boundary}
+                  </div>
+                  <Link href={scenario.href} className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+                    查看完整场景说明 <ArrowRight className="size-4" />
+                  </Link>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="py-16 px-4 sm:px-6 hero-dark-bg">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">让维双云也成为您的增长故事</h2>
-            <p className="text-slate-300 mb-8">免费试用，专属顾问为您量身定制方案</p>
-            <a href={defaultRegisterUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "lg" }), "bg-primary hover:bg-primary/90 text-primary-foreground h-12 px-10")}>
-              免费试用 <ArrowRight className="size-4 ml-2" />
-            </a>
+        <section className="border-t border-border bg-slate-950 px-4 py-14 sm:px-6">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">先演示真实流程，再确认版本</h2>
+            <p className="mt-4 text-sm leading-7 text-slate-300">建议使用真实或脱敏资料测试展示、预约、点餐、收银、会员和后台操作流程。</p>
+            <Link href="/pricing" className="mt-7 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+              查看价格与版本 <ArrowRight className="size-4" />
+            </Link>
           </div>
         </section>
       </main>

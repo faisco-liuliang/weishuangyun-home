@@ -1,42 +1,42 @@
 import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { ArrowRight, Quote } from "lucide-react"
+import { ArrowRight, CheckCircle2 } from "lucide-react"
 
 const cases = [
   {
-    company: "某连锁餐饮品牌",
-    industry: "餐饮连锁",
-    product: "门店系统",
-    result: "3 个月会员数破 10 万，复购率提升 45%",
-    quote: "维双云帮我们把线下 20 家门店的会员体系全部打通，运营效率翻了两倍。",
+    company: "餐饮门店场景",
+    industry: "奶茶饮品 / 小吃快餐",
+    product: "餐饮入门版",
+    result: "一桌一码、扫码点餐、多端收银和打印",
+    quote: "外卖配送、复杂后厨和连锁管理需按其他版本确认。",
     logo: "餐",
     logoColor: "bg-orange-100 text-orange-600",
   },
   {
-    company: "某在线教育机构",
-    industry: "K12 教育",
-    product: "教育系统",
-    result: "上线首月学员报名突破 2,000 人",
-    quote: "从搭建到招生的周期取决于资料准备、版本选择和上线安排，实际效果以项目记录为准。",
+    company: "美业门店场景",
+    industry: "美容美发 / 美甲美睫",
+    product: "通用入门版",
+    result: "服务展示、预约、会员信息、开单和业绩",
+    quote: "适合先跑通单店基础服务链路；在线支付、储值积分和多门店需按其他版本确认。",
     logo: "教",
     logoColor: "bg-violet-100 text-violet-600",
   },
   {
-    company: "某精品电商品牌",
-    industry: "美妆个护",
-    product: "私域商城",
-    result: "私域月 GMV 突破 80 万元",
-    quote: "微商城的分销功能让我们的老客带新客效果非常好，裂变速度超出预期。",
+    company: "家政服务场景",
+    industry: "保洁 / 家电清洗 / 上门维修",
+    product: "通用入门版",
+    result: "服务展示、表单收集、预约和线下开单",
+    quote: "自动派单、复杂调度、路线规划和深度 CRM 对接不属于入门版默认能力。",
     logo: "美",
     logoColor: "bg-rose-100 text-rose-600",
   },
   {
-    company: "某律师事务所",
-    industry: "法律服务",
-    product: "企业官网",
-    result: "百度自然搜索流量增长 320%",
-    quote: "建站 3 个月后，搜索关键词排名持续上升，每月新增线索量稳步增长。",
+    company: "零售卖货场景",
+    industry: "社区零售 / 轻电商",
+    product: "轻商城",
+    result: "商品、订单、支付、会员和营销按版本配置",
+    quote: "复杂分账、多商户结算、特殊配送、多仓库和独立部署需单独评估。",
     logo: "律",
     logoColor: "bg-sky-100 text-sky-600",
   },
@@ -49,17 +49,17 @@ export function CasesPreview() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-4">
           <div>
             <p className="text-primary font-semibold text-sm uppercase tracking-wider mb-3">
-              成功案例
+              行业场景示例
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground text-balance">
-              服务规模与案例以当期公开资料为准
+              按经营问题选产品和版本
             </h2>
           </div>
           <Link
             href="/cases"
             className="flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors shrink-0"
           >
-            查看全部案例
+            查看全部场景
             <ArrowRight className="size-4" />
           </Link>
         </div>
@@ -87,9 +87,9 @@ export function CasesPreview() {
                 </div>
 
                 <div className="border-l-2 border-primary/20 pl-4">
-                  <Quote className="size-4 text-muted-foreground/40 mb-1" />
-                  <p className="text-sm text-muted-foreground italic leading-relaxed">
-                    {c.quote}
+                  <p className="flex gap-2 text-sm leading-relaxed text-muted-foreground">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <span><span className="font-semibold text-foreground">使用边界：</span>{c.quote}</span>
                   </p>
                 </div>
               </CardContent>

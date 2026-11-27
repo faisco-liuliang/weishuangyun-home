@@ -28,7 +28,7 @@ const features = [
 ]
 
 const plans = [
-  { name: "维双云门店通内测版", originalPrice: "", price: "198", priceLabel: "维双云专属内测版", priceNote: "仅限顾问确认资格的客户开通", note: "适合预算有限、先验证门店经营链路的客户", features: ["基础门店展示", "线上预约", "简单会员信息记录", "开单收银", "员工业绩统计", "不支持在线支付和多门店升级"] },
+  { name: "维双云门店通内测入门版", originalPrice: "", price: "198", priceLabel: "维双云专属入门版", priceNote: "通用版与餐饮版分开说明", note: "买二送二长期有效，四年期折合 99 元/年", features: ["通用版：展示、表单、多端预约、会员信息、开单收银和员工业绩", "餐饮版：一桌一码、扫码点餐、多端收银、小票或杯贴打印和会员档案", "多门店、外卖配送、复杂后厨、进销存和深度对接需按其他版本确认"] },
   { name: "门店基础版", originalPrice: "998", price: "998", note: "适合基础收银、预约和会员沉淀", features: ["总部统筹门店经营", "门店独立经营", "500 个服务数量", "500 个产品数量", "每天最多 100 个预约", "买二送二"] },
   { name: "门店商业版", originalPrice: "2,998", price: "2,998", popular: true, note: "适合会员营销和预约增长", features: ["基础版全部功能", "1000 个服务数量", "1000 个产品数量", "每天最多 1000 个预约", "每天最多 500 个服务计划", "买二送二"] },
   { name: "门店旗舰版", originalPrice: "3,998", price: "3,998", note: "适合多门店和更高容量经营", features: ["商业版全部功能", "服务与产品容量不限", "高阶会员和权限能力", "高阶预约与订单能力", "具体实施范围按方案确认", "买二送二"] },
@@ -94,8 +94,8 @@ export default function StorePage() {
                 <a href={productRegisterUrls.store} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "lg" }), "bg-primary hover:bg-primary/90 text-primary-foreground h-12 px-8")}>
                   免费试用 <ArrowRight className="size-4 ml-2" />
                 </a>
-                <Link href="/cases" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "border-slate-600 text-slate-200 hover:bg-slate-800 bg-transparent h-12")}>
-                  查看案例
+                <Link href="/products/store/starter" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "border-slate-600 text-slate-200 hover:bg-slate-800 bg-transparent h-12")}>
+                  查看 198 元入门版
                 </Link>
               </div>
             </div>
@@ -109,8 +109,8 @@ export default function StorePage() {
           description="门店系统的重点是把线下经营动作数字化：会员沉淀、储值核销、员工权限、门店活动、总部报表和 AI 经营分析，适合线下门店从单店走向连锁。"
           capabilities={detailCapabilities}
           scenarios={detailScenarios}
-          promoTitle="买2年送2年 + 渠道特惠"
-          promoNote="门店系统可参与多年优惠和渠道特惠，数据迁移、门店数量和实施范围以实际方案确认为准。"
+          promoTitle="买2年送2年（长期有效）"
+          promoNote="198 元/年只对应维双云专属门店通内测入门版；数据迁移、门店数量和实施范围以实际版本和方案为准。"
           specColumns={["入门版", "基础版", "商业版", "旗舰版"]}
           specs={storeSpecs}
           plans={plans}

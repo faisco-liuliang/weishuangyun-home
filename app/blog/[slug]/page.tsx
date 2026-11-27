@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/footer"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { getBlogPost, getBlogSlugs, getBlogUrlSlug } from "@/lib/blog-data"
+import { sanitizeStarterPaymentCopy } from "@/lib/sanitize-payment-copy"
 import { ArrowLeft, Clock, User, Tag, Calendar } from "lucide-react"
 
 const BASE_URL = "https://wsy.fkw.com"
@@ -77,7 +78,7 @@ export default async function BlogPostPage({ params }: Props) {
     inLanguage: "zh-CN",
   }
 
-  const lines = post.content.split("\n")
+  const lines = sanitizeStarterPaymentCopy(post.content).split("\n")
 
   return (
     <>

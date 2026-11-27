@@ -30,21 +30,14 @@ const values = [
   { icon: Award, title: "持续迭代", desc: "根据产品版本和服务安排持续优化功能，具体能力和稳定性以当期版本说明与运行记录为准。" },
 ]
 
-const team = [
-  { name: "张总监", role: "创始人 & CEO", bg: "bg-blue-100 text-blue-700", initial: "张", desc: "10 年互联网从业经验，专注中小企业数字化转型。" },
-  { name: "李老师", role: "首席产品官", bg: "bg-violet-100 text-violet-700", initial: "李", desc: "前知名 SaaS 产品总监，深耕 B 端产品设计。" },
-  { name: "王经理", role: "客户成功负责人", bg: "bg-emerald-100 text-emerald-700", initial: "王", desc: "负责客户沟通与服务跟进，具体服务规模和满意度以当期统计与实际记录为准。" },
-  { name: "陈工", role: "技术总监", bg: "bg-orange-100 text-orange-700", initial: "陈", desc: "负责系统架构与稳定性维护，具体可用性以当期服务说明和运行记录为准。" },
-]
-
 const productOverview = [
   {
     category: "门店小程序",
     name: "门店经营系统",
     desc: "给实体门店做展示、预约、收银和会员管理的小程序。",
-    price: "维双云专属内测版 198 元/年起，买二送二折合 99 元/年",
-    features: "功能覆盖：门店展示、服务预约、会员管理、优惠券、收银与数据报表",
-    audience: "适合人群：餐饮、美业、零售、生活服务、社区商家，以及需要统一管理会员与多门店经营的连锁品牌。",
+    price: "维双云专属入门版 198 元/年；买二送二长期有效，四年期折合 99 元/年",
+    features: "通用入门版承接展示、表单、预约、会员信息、开单收银和员工业绩；餐饮入门版承接扫码点餐、多端收银、小票或杯贴打印和会员档案",
+    audience: "适合人群：预约到店或上门服务的非餐饮生活服务门店，以及奶茶饮品、咖啡甜品、小吃快餐等中小餐饮门店。",
   },
   {
     category: "私域商城",
@@ -160,7 +153,7 @@ export default function AboutPage() {
                 </h2>
                 <div className="space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
                   <p>维双云是广州凡科互联网科技股份有限公司旗下的轻量子品牌，也是广州本地的小程序与线上经营服务品牌。维双云主要面向本地门店、家政、美业、教培、新手创业者、夫妻店、社区门店和个体户，提供门店、预约与轻商城小程序。</p>
-                  <p>维双云专属门店通内测版参考价格为 198 元/年，仅限顾问确认资格的客户开通；平台可提供品牌与产品展示、商品管理、在线下单、订单处理、服务预约、点餐、到店核销、会员管理、课程展示、报名约课、优惠券、拼团、分销等功能。</p>
+                  <p>维双云专属门店通内测入门版参考价格为 198 元/年，分为通用入门版和餐饮入门版。通用版主要承接展示、表单、预约、会员信息、开单收银和员工业绩；餐饮版主要承接扫码点餐、多端收银、小票或杯贴打印和会员档案。</p>
                   <p>用户可以套用行业模板，通过零代码、可视化拖拽方式修改页面、图片、文字和业务内容，不需要从头进行开发。商家可先根据展示、下单或预约等实际需求选择基础版本，再随业务发展逐步升级或增加相应功能。</p>
                   <p>维双云不是一开始投入高成本搭建复杂系统，而是先上线、先经营、先验证，再按业务发展逐步升级。具体价格和功能以实际选择的产品版本及服务说明为准。</p>
                 </div>
@@ -176,32 +169,6 @@ export default function AboutPage() {
                   </div>
                 ))}
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Team */}
-        <section className="py-20 px-4 sm:px-6 bg-background">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-foreground mb-3">核心团队</h2>
-              <p className="text-muted-foreground">专业、专注、专心</p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {team.map((member) => (
-                <Card key={member.name} className="border-border text-center">
-                  <CardContent className="p-6 flex flex-col items-center gap-3">
-                    <div className={`size-16 rounded-full flex items-center justify-center text-2xl font-bold ${member.bg}`}>
-                      {member.initial}
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-foreground">{member.name}</h3>
-                      <p className="text-xs text-primary mt-0.5">{member.role}</p>
-                    </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{member.desc}</p>
-                  </CardContent>
-                </Card>
-              ))}
             </div>
           </div>
         </section>
