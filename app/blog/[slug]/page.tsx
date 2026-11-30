@@ -3,11 +3,10 @@ import Link from "next/link"
 import { notFound, permanentRedirect } from "next/navigation"
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
-import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { getBlogPost, getBlogSlugs, getBlogUrlSlug } from "@/lib/blog-data"
 import { sanitizeStarterPaymentCopy } from "@/lib/sanitize-payment-copy"
-import { ArrowLeft, Clock, User, Tag, Calendar } from "lucide-react"
+import { ArrowLeft, Clock, User, Calendar } from "lucide-react"
 
 const BASE_URL = "https://wsy.fkw.com"
 
@@ -97,17 +96,6 @@ export default async function BlogPostPage({ params }: Props) {
             <span>/</span>
             <span className="text-foreground line-clamp-1">{post.title}</span>
           </nav>
-
-          {/* Category + Tags */}
-          <div className="flex flex-wrap gap-2 mb-6">
-            <Badge className="bg-primary text-primary-foreground">{post.category}</Badge>
-            {post.tags.map((tag) => (
-              <Badge key={tag} variant="secondary" className="text-xs">
-                <Tag className="size-3 mr-1" />
-                {tag}
-              </Badge>
-            ))}
-          </div>
 
           {/* Title */}
           <h1 className="text-3xl sm:text-4xl font-bold text-foreground leading-tight text-balance mb-6">
