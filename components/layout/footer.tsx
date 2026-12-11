@@ -18,14 +18,14 @@ const productLinks = [
 
 const supportLinks = [
   { name: "价格中心", href: "/pricing" },
-  { name: "成功案例", href: "/cases" },
+  { name: "行业场景示例", href: "/cases" },
   { name: "博客资讯", href: "/blog" },
 ]
 
 const aboutLinks = [
   { name: "关于维双云", href: "/about" },
-  { name: "加入我们", href: "/about#join" },
-  { name: "代理合作", href: "/about#partner" },
+  { name: "品牌与主体信息", href: "/brand" },
+  { name: "服务范围与边界", href: "/service-boundary" },
 ]
 
 const seoKeywords = [
